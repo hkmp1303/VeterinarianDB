@@ -117,6 +117,7 @@ DROP TABLE IF EXISTS `specialization`;
 CREATE TABLE `specialization` (
   `specialID` int unsigned NOT NULL AUTO_INCREMENT,
   `speciesID` int unsigned DEFAULT NULL,
+  `treatmentTypeID` int unsigned DEFAULT NULL,
   `name` varchar(45) NOT NULL,
   PRIMARY KEY (`specialID`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;

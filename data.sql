@@ -1,10 +1,11 @@
+
+SET FOREIGN_KEY_CHECKS=0;
 --
 -- Dumping data for table `veterinarian`
 --
 
 LOCK TABLES `veterinarian` WRITE;
-/*!40000 ALTER TABLE `veterinarian` DISABLE KEYS */;
-INSERT INTO veterinarian
+REPLACE INTO veterinarian
 VALUES (1, 'Greta Thunberg', 'greta.thunberg@hamas.com', '070123456'),
 (2, 'Anna Lind', 'anna.lind@gav.se', '071234234'),
 (3, 'Robyn', 'robyn@guldbaggen.se', '076894578'),
@@ -20,7 +21,6 @@ VALUES (1, 'Greta Thunberg', 'greta.thunberg@hamas.com', '070123456'),
 (13, 'Nanne Grönvall', 'nanne@guldbaggen.se', '070485968'),
 (14, 'Maria Lundqvist', 'maria.qvist@opera.se', '070938488'),
 (15, 'Lisa Ekdal', 'lisa.ekdal@guldbaggen.se', '070484776');
-/*!40000 ALTER TABLE `veterinarian` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -28,8 +28,7 @@ UNLOCK TABLES;
 --
 
 LOCK TABLES `owner` WRITE;
-/*!40000 ALTER TABLE `owner` DISABLE KEYS */;
-INSERT INTO 'owner'
+REPLACE INTO `owner`
 VALUES (1, 'Frihetsvägen 17', 'Maya Angelou', '078456934', 'maya@cuba.cu', ''),
 (2, 'Boktok 43', 'Toni Morrison', '070485734', 'chloe.morrison@howard.edu', ''),
 (3, 'Bostongatan 65', 'Sylvia Plath', '070748389', 'poet@belljar.com', ''),
@@ -46,7 +45,6 @@ VALUES (1, 'Frihetsvägen 17', 'Maya Angelou', '078456934', 'maya@cuba.cu', ''),
 (14, 'Standardsvägen 64', 'Evelyn Boyd Granville', '070975322', 'phd.math@yale.edu', ''),
 (15, 'Läraregatan 23', 'Jean Sammet', '070756234', 'natural.language@cobol.net', ''),
 (16, 'Aivägen 84', 'Daphne Koller', '070525256', 'cofounder@coursera.edu', '');
-/*!40000 ALTER TABLE `owner` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -54,8 +52,7 @@ UNLOCK TABLES;
 --
 
 LOCK TABLES `species` WRITE;
-/*!40000 ALTER TABLE `species` DISABLE KEYS */;
-INSERT INTO species
+REPLACE INTO species
 VALUES (1, 'Cat', 'Domestic'),
 (2, 'Dog', 'Domestic'),
 (3, 'Rabbit', 'Domestic'),
@@ -82,7 +79,6 @@ VALUES (1, 'Cat', 'Domestic'),
 (24, 'Tarantula', 'Exotic'),
 (25, 'Scorpion', 'Exotic'),
 (26, 'Gecko', 'Exotic');
-/*!40000 ALTER TABLE `species` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -90,8 +86,7 @@ UNLOCK TABLES;
 --
 
 LOCK TABLES `patient` WRITE;
-/*!40000 ALTER TABLE `patient` DISABLE KEYS */;
-INSERT INTO patient
+REPLACE INTO patient
 VALUES (1, 16, 12, 'Laggy', '0010101010', '2019-08-14', 'Leopard Tortoise', '2023-11-02 14:22:11', "Carries his shell like it's designer luggage."),
 (2, 16, 17, 'Cache', '0010101010', '2017-05-09', 'Long-tailed Chinchilla', '2024-03-18 09:44:52', "Dust bath addict—refuses to share."),
 (3, 15, 13, 'Bugsy', '4645745754', '2018-02-27', 'Snow Iguana', '2022-12-01 16:08:29', "Sunbathes so hard you'd think he was solar-powered."),
@@ -115,7 +110,6 @@ VALUES (1, 16, 12, 'Laggy', '0010101010', '2019-08-14', 'Leopard Tortoise', '202
 (21, 1, 22, 'Pi', '1231242353', '1987-02-15', 'Macaw', '2022-10-09 10:49:03', "Knows over 100 words and uses all of them loudly."),
 (22, 1, 22, 'Tau', '8918347741', '1979-07-08', 'African Grey', '2024-02-24 13:22:40', "Judges everyone. Constantly."),
 (23, 1, 9, 'Sigma', '', '2022-12-11', 'Halfmoon', '2024-05-02 17:39:26', "Stares into your soul through the glass.");
-/*!40000 ALTER TABLE `patient` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -123,8 +117,7 @@ UNLOCK TABLES;
 --
 
 LOCK TABLES `treatment_type` WRITE;
-/*!40000 ALTER TABLE `treatment_type` DISABLE KEYS */;
-INSERT INTO treatment_type
+REPLACE INTO treatment_type
 VALUES (1, 'Dental'),
 (2, 'Behavioral training'),
 (3, 'Hygiene'),
@@ -140,7 +133,6 @@ VALUES (1, 'Dental'),
 (13, 'Laboratory'),
 (14, 'Diagnostic'),
 (15, 'Anesthesia');
-/*!40000 ALTER TABLE `treatment_type` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -148,8 +140,7 @@ UNLOCK TABLES;
 --
 
 LOCK TABLES `diagnosis` WRITE;
-/*!40000 ALTER TABLE `diagnosis` DISABLE KEYS */;
-INSERT INTO diagnosis
+REPLACE INTO diagnosis
 VALUES (1, 1, 1, '2024-01-02 10:00:00', 'Light cough', 'Test result is indicating a light cough; further diagnostic imaging recommended.'),
 (2, 2, 17, '2024-04-01 14:00:00', 'Dusty nose', 'Allergic response to dust; hygiene treatments advised!'),
 (3, 3, 13, '2024-02-15 11:30:00', 'Solar-powered fatigue', 'May need dietary adjustments and more sun exposure.'),
@@ -165,7 +156,6 @@ VALUES (1, 1, 1, '2024-01-02 10:00:00', 'Light cough', 'Test result is indicatin
 (13, 13, 20, '2024-03-12 15:00:00', 'Keyboard creepiness', 'Behavioral training can help manage this odd habit.'),
 (14, 14, 5, '2024-02-28 11:00:00', 'Sock thievery anxiety', 'Behavioral training will help discourage this behavior.'),
 (15, 15, 19, '2024-01-05 10:30:00', 'Whisker wariness', 'Grooming session suggested for better comfort and care.');
-/*!40000 ALTER TABLE `diagnosis` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -173,8 +163,7 @@ UNLOCK TABLES;
 --
 
 LOCK TABLES `appointment` WRITE;
-/*!40000 ALTER TABLE `appointment` DISABLE KEYS */;
-INSERT INTO appointment
+REPLACE INTO appointment
 VALUES (1, 1, 1, '2023-12-22 14:00:00', '2024-01-02 08:15:00', 'Confirmed', ''),
 (2, 2, 2, '2024-03-25 07:30:00', '2024-04-01 08:00:00', 'Confirmed', ''),
 (3, 3, 3, '2024-02-05 08:10:00', '2024-02-15 13:00:00', 'Confirmed', ''),
@@ -190,7 +179,6 @@ VALUES (1, 1, 1, '2023-12-22 14:00:00', '2024-01-02 08:15:00', 'Confirmed', ''),
 (13, 13, 13, '2024-03-03 07:30:00', '2024-03-12 08:00:00', 'Confirmed', ''),
 (14, 14, 14, '2024-04-05 07:30:00', '2024-04-14 08:00:00', 'Confirmed', ''),
 (15, 15, 15, '2024-04-07 07:30:00', '2024-04-14 12:30:00', 'Confirmed', '');
-/*!40000 ALTER TABLE `appointment` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -198,8 +186,7 @@ UNLOCK TABLES;
 --
 
 LOCK TABLES `specialization` WRITE;
-/*!40000 ALTER TABLE `specialization` DISABLE KEYS */;
-INSERT INTO specialization
+REPLACE INTO specialization
 VALUES (1, NULL, 1, 'Dentist'),
 (2, 2, 2, 'Dog trainer'),
 (3, NULL, 6, 'Groomer'),
@@ -215,7 +202,6 @@ VALUES (1, NULL, 1, 'Dentist'),
 (13, NULL, 15, 'Anesthesiology'),
 (14, NULL, 14, 'Rare Diseases'),
 (15, NULL, 13, 'Genetic Disorders');
-/*!40000 ALTER TABLE `specialization` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -223,8 +209,7 @@ UNLOCK TABLES;
 --
 
 LOCK TABLES `specializes_in` WRITE;
-/*!40000 ALTER TABLE `specializes_in` DISABLE KEYS */;
-INSERT INTO specializes_in
+REPLACE INTO specializes_in
 VALUES (1, 1),
 (2, 2),
 (3, 3),
@@ -240,7 +225,6 @@ VALUES (1, 1),
 (13, 13),
 (14, 14),
 (15, 15);
-/*!40000 ALTER TABLE `specializes_in` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -248,8 +232,7 @@ UNLOCK TABLES;
 --
 
 LOCK TABLES `treatment` WRITE;
-/*!40000 ALTER TABLE `treatment` DISABLE KEYS */;
-INSERT INTO treatment
+REPLACE INTO treatment
 VALUES (1, 1, 1, 14, '2024-01-02 08:20:00'),
 (2, 2, 2, 14, '2024-04-01 08:20:00'),
 (3, 3, 3, 14, '2024-02-15 13:10:00'),
@@ -265,7 +248,6 @@ VALUES (1, 1, 1, 14, '2024-01-02 08:20:00'),
 (13, 13, 13, 14, '2024-03-12 08:20:00'),
 (14, 14, 14, 14, '2024-04-14 08:30:00'),
 (15, 15, 15, 14, '2024-04-14 13:01:00');
-/*!40000 ALTER TABLE `treatment` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -273,8 +255,7 @@ UNLOCK TABLES;
 --
 
 LOCK TABLES `provided_at` WRITE;
-/*!40000 ALTER TABLE `provided_at` DISABLE KEYS */;
-INSERT INTO provided_at
+REPLACE INTO provided_at
 VALUES (14, 1),
 (14, 2),
 (14, 3),
@@ -290,5 +271,6 @@ VALUES (14, 1),
 (14, 13),
 (14, 14),
 (14, 15);
-/*!40000 ALTER TABLE `provided_at` ENABLE KEYS */;
 UNLOCK TABLES;
+
+SET FOREIGN_KEY_CHECKS=1;
