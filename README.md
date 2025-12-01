@@ -34,7 +34,7 @@ View full diagram [here](https://www.yworks.com/yed-live/?file=https://gist.gith
 ### Primary and Foreign Keys
 
 All tables use an INT UNSIGNED AUTO_INCREMENT primary key
-- Primary Keys
+- **Primary Keys**
   - Patient table: PatientID
   - Veterinarian table: VetID
   - Owner table: OwnerID
@@ -44,7 +44,7 @@ All tables use an INT UNSIGNED AUTO_INCREMENT primary key
   - Treatment Type: TreatmentTypeID
   - Diagnosis table: DiagID
   - Appointment table: ApptID
-- Foreign Keys
+- **Foreign Keys**
   - Patient table
     - SpeciesID
     - OwnerID
@@ -101,14 +101,14 @@ This table links treatments and appointments. Many treatments can be provided at
 
 ## Relationships and Reasoning
 
-One to Many (1-M)
+**One to Many (1-M)**
 - One owner can have many pets (patients)
 - One veterinarian can make many diagnoses.
 - One species can belong to many patients.
-Many to Many (M-M):
+**Many to Many (M-M):**
 - Veterinarians can have multiple specializations, and each specialization can apply to multiple veterinarians. This relationship is expressed in the Specializes_in table.
 
-Structure Reasoning
+### Structure Reasoning
 - Avoids data duplication: By storeing data fields in only one table and joining them as needed by using a foreign key
 - Separation of concerns: concepts are spearated into thier own tables to provide clarity now and in the future if implimented in code.
 - Scalable: the structure allows expansion by adding additional data to current tables or adding entirely new data entities
