@@ -16,8 +16,54 @@ The database is designed for a community veterinary clinic which focuses on prov
 
 The system ensures traceability between owners, patients and healthcare events.
 
-## Table Structure
-The database consists of the following main tables:
+# Table Structure
+
+## EER Diagram
+
+![Veterinary EER Diagram](VeterinaryEER.png)
+
+<br>
+
+### EER Diagram Key
+  - Fields are clustered together by table
+  - Yellow fields are Foreign keys
+  - Green fields are primary keys
+  - Rombs are pivot tables
+<br>
+<br>
+### Primary and Foreign Keys
+<br>
+All tables use an INT UNSIGNED AUTO_INCREMENT primary key
+<br>
+- Primary Keys
+  - Patient table: PatientID
+  - Veterinarian table: VetID
+  - Owner table: OwnerID
+  - Species table: SpeciesID
+  - Specialization table: SpecialID
+  - Treatment: TreatID
+  - Treatment Type: TreatmentTypeID
+  - Diagnosis table: DiagID
+  - Appointment table: ApptID
+- Foreign Keys
+  - Patient table
+    - SpeciesID
+    - OwnerID
+  - Specialization table
+    - SpeciesID
+    - TreatmentTypeID
+  - Treatment table
+    - VetID
+    - DiagID
+    - TreatmentTypeID
+  - Diagnosis table
+    - VetID
+    - PatientID
+  - Appointment
+    - VetID
+    - PatientID
+
+### The database consists of the following main tables:
 
 ### Patient
 This table refers to the animal recieving care or health management services.
@@ -51,49 +97,6 @@ This table provides a record of visits to the clinic by a patient and their owne
 
 ### Provided_at
 This table links treatments and appointments. Many treatments can be provided at an appointment. One treatment can be repeated multiple times at many appointmnets.
-
-
-## EER Diagram
-
-![Veterinary EER Diagram](VeterinaryEER.png)
-<br>
-
-
-### EER Diagram Key
-  - Fields are clustered together by table
-  - Yellow fields are Foreign keys
-  - Green fields are primary keys
-  - Rombs are pivot tables
-<br>
-### Primary and Foreign Keys
-All tables use an INT UNSIGNED AUTO_INCREMENT primary key
-- Primary Keys
-  - Patient table: PatientID
-  - Veterinarian table: VetID
-  - Owner table: OwnerID
-  - Species table: SpeciesID
-  - Specialization table: SpecialID
-  - Treatment: TreatID
-  - Treatment Type: TreatmentTypeID
-  - Diagnosis table: DiagID
-  - Appointment table: ApptID
-- Foreign Keys
-  - Patient table
-    - SpeciesID
-    - OwnerID
-  - Specialization table
-    - SpeciesID
-    - TreatmentTypeID
-  - Treatment table
-    - VetID
-    - DiagID
-    - TreatmentTypeID
-  - Diagnosis table
-    - VetID
-    - PatientID
-  - Appointment
-    - VetID
-    - PatientID
 
 ## Relationships and Reasoning
 
