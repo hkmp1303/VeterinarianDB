@@ -20,21 +20,20 @@ The system ensures traceability between owners, patients and healthcare events.
 
 ## EER Diagram
 
-![Veterinary EER Diagram](VeterinaryEER.png)
-
+![Veterinary EER Diagram](diagram.png)
 <br>
 
+View full diagram [here](https://www.yworks.com/yed-live/?file=https://gist.githubusercontent.com/hkmp1303/e6d6c9b90db04ed4578fe87b956ef386/raw/c31d684e0a2d42b39fc73dcbf617c7211199f24c/Untitled%20Document).
 ### EER Diagram Key
   - Fields are clustered together by table
   - Yellow fields are Foreign keys
   - Green fields are primary keys
   - Rombs are pivot tables
 <br>
-<br>
+
 ### Primary and Foreign Keys
-<br>
+
 All tables use an INT UNSIGNED AUTO_INCREMENT primary key
-<br>
 - Primary Keys
   - Patient table: PatientID
   - Veterinarian table: VetID
@@ -97,6 +96,8 @@ This table provides a record of visits to the clinic by a patient and their owne
 
 ### Provided_at
 This table links treatments and appointments. Many treatments can be provided at an appointment. One treatment can be repeated multiple times at many appointmnets.
+
+
 
 ## Relationships and Reasoning
 
