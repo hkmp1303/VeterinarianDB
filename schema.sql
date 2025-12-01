@@ -203,12 +203,21 @@ CREATE TABLE `veterinarian` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 -- view patients lacking annual appointment
+DROP VIEW IF EXISTS `overdue_appointment`;
 CREATE VIEW `overdue_appointment` AS
-    SELECT patient.*
-    FROM `patient`
-        LEFT JOIN `appointment` USING(`patientID`)
-    WHERE `appointment`.`apptID` IS NULL
-        OR DATE_ADD(`appointment`.`startAt`, INTERVAL 1 YEAR) < NOW();
+  SELECT patient.*
+  FROM `patient` LEFT JOIN `appointment` USING(`patientID`)
+  WHERE `appointment`.`apptID` IS NULL
+    OR DATE_ADD(`appointment`.`startAt`, INTERVAL 1 YEAR) < NOW();
+
+-- view owner info of exotic animals
+DROP VIEW IF EXISTS `exotic_owners`;
+CREATE VIEW `exotic_owners` AS
+  SELECT `owner`.*, COUNT(CASE speciesType WHEN 'Exotic' THEN 1 ELSE NULL END) AS exoticCount
+  FROM `owner` INNER JOIN patient USING(ownerID) INNER JOIN species USING(speciesID)
+  GROUP BY ownerID
+  HAVING exoticCount > 0;
+
 
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 

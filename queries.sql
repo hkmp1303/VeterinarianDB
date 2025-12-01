@@ -33,9 +33,17 @@ HAVING treatmentCount > 0;
 SELECT patient.*, species.species FROM patient INNER JOIN species USING(speciesID)
 WHERE species.species LIKE '%fox%';
 
+-- List owner information of exotic animals, dept. of agriculture requires this report
+SELECT `owner`.*, COUNT(CASE speciesType WHEN 'Exotic' THEN 1 ELSE NULL END) AS exoticCount
+FROM `owner` INNER JOIN patient USING(ownerID) INNER JOIN species USING(speciesID)
+GROUP BY ownerID
+HAVING exoticCount > 0;
+
 -- View
 -- List patients without an appointment the last year
 SELECT * FROM overdue_appointment;
+-- List owner information of exotic animals
+SELECT * FROM excotic_owners;
 
 -- Stored procedure
 -- List patients with owners and number of treatments recieved in 2024
