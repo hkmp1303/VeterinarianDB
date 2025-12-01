@@ -22,7 +22,7 @@ SELECT * FROM veterinarian ORDER BY vetID LIMIT 10 OFFSET 0;
 SELECT * FROM patient ORDER BY `name` DESC LIMIT 10 OFFSET 10;
 
 -- List patients with owners and number of treatments recieved in 2024
-SELECT patient.*, owner.fullName, COUNT(treatment.treatmentID) AS treatmentCount
+SELECT patient.*, `owner`.fullName AS `owner`, COUNT(treatment.treatID) AS treatmentCount
 FROM patient INNER JOIN `owner` USING(ownerID)
 LEFT JOIN diagnosis USING(patientID) LEFT JOIN treatment USING(diagID)
 WHERE YEAR(DATE(treatment.treatedAt)) = '2024'
@@ -35,4 +35,8 @@ WHERE species.species LIKE '%fox%';
 
 -- View
 -- List patients without an appointment the last year
-SELECT * FROM long_ago_appointment;
+SELECT * FROM overdue_appointment;
+
+-- Stored procedure
+-- List patients with owners and number of treatments recieved in 2024
+CALL annual_patient_treatment_summary('2024');
