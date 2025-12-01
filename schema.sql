@@ -202,6 +202,14 @@ CREATE TABLE `veterinarian` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
+-- view patients lacking annual appointment
+CREATE VIEW `overdue_appointment` AS
+    SELECT patient.*
+    FROM `patient`
+        LEFT JOIN `appointment` USING(`patientID`)
+    WHERE `appointment`.`apptID` IS NULL
+        OR DATE_ADD(`appointment`.`startAt`, INTERVAL 1 YEAR) < NOW();
+
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
