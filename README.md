@@ -149,3 +149,6 @@ To protect data integrity the following strategies were used:
 - Indexing frequently searched columns
   - Examples INDEX (patientID) or INDEX (vetID) improves performance for appointment or diagnosis filtering
   - Foreign key constraints are automatically indexed in MySQL Workbench.
+
+ ## Author
+ Heather Payne
